@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Chat v1 - Send Message</h2>
+<form method="POST">
+<input name="message">
+<button>Send</button>
+</form>
+
+{% for m in messages %}
+<p>{{m}}</p>
+{% endfor %}
+</body>
+</html>
