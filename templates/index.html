@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat v3</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 50px;
+        }
+        .box {
+            display: inline-block;
+            padding: 20px;
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+        a {
+            margin-left: 10px;
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Chat v3 - Delete Messages</h2>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <p>
+                {{ msg }}
+                <a href="/delete/{{ loop.index0 }}">Delete</a>
+            </p>
+        {% endfor %}
+    {% else %}
+        <p>No messages available</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
