@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone') {
+            steps {
+                git 'https://github.com/saivarsha-228/Chat_app.git'
+            }
+        }
+
+        stage('Build Docker v2') {
+            steps {
+                bat 'docker build -t sv7777/chat-app:v2 ./v2'
+            }
+        }
+
+        stage('Push Docker v2') {
+            steps {
+                bat 'docker push sv7777/chat-app:v2'
+            }
+        }
+
+        stage('Deploy v2') {
+            steps {
+                bat 'kubectl apply -f k8s/v2.yaml'
+            }
+        }
+    }
+}
